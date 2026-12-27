@@ -1,0 +1,1 @@
+{"name":"regreen","private":true,"type":"module","scripts":{"dev":"vite","build":"vite build"},"dependencies":{"dexie":"^4.4.7","three":"0.180.0"},"devDependencies":{"vite":"6.4.6","vite-plugin-glsl":"^1.6.4"}}

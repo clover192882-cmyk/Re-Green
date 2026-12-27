@@ -1,0 +1,35 @@
+#shop{
+  width:min(600px,var(--available));height:min(544px,calc(100dvh - 2 * var(--edge)));
+  max-width:none;max-height:none;margin:auto;background:#143931;color:#f6faeb;
+  padding:var(--pad);border:1px solid #ffffff30;border-radius:22px;
+  box-shadow:0 15px 65px #092e2677;overflow:hidden
+}
+#shop[open]{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:36px 32px 42px minmax(0,1fr) 40px;gap:12px}
+#shop::backdrop{background:#08221e88;backdrop-filter:blur(5px)}
+#shop button{border:0;border-radius:10px;color:inherit;background:#ffffff15;cursor:pointer;font:inherit;padding:8px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#shop button:hover{filter:brightness(1.15);outline:1px solid #c1ef96}
+.shopTop,#shop nav,.product{display:flex;align-items:center;gap:10px}
+.shopTop{justify-content:space-between;color:#ffde87}
+.shopTop button{flex:none;width:36px;height:36px}
+#balance,.product strong,.product span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#balance:before{content:'';display:inline-block;background:#ffc64d;border:3px solid #ffe595;width:11px;height:11px;border-radius:50%;margin:0 8px -3px 0}
+#shop h2{margin:0;line-height:32px}
+#shop nav button{flex:1;height:100%;min-width:0}
+#shop [aria-pressed=true],#shop .product button{background:#cef597;color:#173d32}
+#products{overflow:auto;display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:92px;align-content:start;gap:10px}
+.product{display:grid;grid-template-columns:44px minmax(0,1fr) 70px 68px;border-radius:14px;padding:12px;background:#ffffff0e}
+.product svg{width:44px}
+.product p{font-size:13px;line-height:18px;font-weight:400;margin:4px 0 0;color:#cee1d7;max-height:36px;overflow:auto;overflow-wrap:anywhere}
+.product span{color:#ffde87;text-align:right;font-size:14px}
+#receipt{color:#cef597;font-size:14px;line-height:20px;overflow:auto;overflow-wrap:anywhere}
+@media(max-width:520px){
+  .product svg{display:none}
+  .product{grid-template-columns:minmax(0,1fr) 52px 48px;padding:8px;gap:6px;font-size:14px}
+  #shop button{padding:6px}
+  .product span{font-size:12px}
+}
+@media(max-height:480px){
+  #shop[open]{grid-template-rows:36px 36px minmax(0,1fr) 20px;gap:6px}
+  #shop h2{display:none}
+}
+
