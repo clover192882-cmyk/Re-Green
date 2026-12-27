@@ -4,7 +4,9 @@ uniform mat4 inverseProjection,world;
 uniform vec3 sunDir,moonDir;
 uniform vec2 size;
 uniform bool sky,multiple;
-uniform float sun,moon,haze,fog,falloff,ao,gi,clouds,time,exposure;
+uniform float sun,moon,haze,fog,falloff,ao,gi,clouds,time;
+uniform bool grading;
+uniform float warmth,tint,gradeContrast,gradeSaturation;
 uniform int samples;
 
 vec3 viewPoint(vec2 coord,float depth){
@@ -112,8 +114,20 @@ void main(){
     vec3 air=vec3(.61,.77,.84)+vec3(.22,.16,.09)*pow(max(dot(dir,sunDir),0.),6.)*sun*.01;
     color=mix(color,air,amount);
   }
-  color*=exposure*.01;
-  color=color/(1.+max(color-.75,0.));
-  gl_FragColor=vec4(color,1.);
+  // White balance in linear HDR, then grade the tone-mapped display range.
+  if(grading){
+    vec3 balance=vec3(warmth+tint*.5,-tint,-warmth+tint*.5);
+    color*=exp2(balance*.01);
+  }
+  gl_FragColor=vec4(max(color,vec3(0.)),1.);
+  #include <tonemapping_fragment>
+  if(grading){
+    vec3 rgb=gl_FragColor.rgb;
+    float luma=dot(rgb,vec3(.2126,.7152,.0722));
+    rgb=mix(vec3(luma),rgb,gradeSaturation*.01);
+    // Pivot around middle gray while keeping black and white anchored.
+    rgb+=(gradeContrast*.01-1.)*(rgb-.18)*(1.-rgb)*rgb/(rgb+.04);
+    gl_FragColor.rgb=clamp(rgb,0.,1.);
+  }
   #include <colorspace_fragment>
 }

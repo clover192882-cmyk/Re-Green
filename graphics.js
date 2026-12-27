@@ -18,7 +18,12 @@ const options=[
   ['samples','Lighting samples',12,4,24,4],
   ['clouds','Cloud coverage',59,0,100,5],
   ['wind','Cloud speed',20,0,100,5],
-  ['exposure','Exposure',100,50,150,5]
+  ['exposure','ACES Filmic exposure',100,50,150,5],
+  ['grading','Color grading',true],
+  ['warmth','Temperature',6,-50,50,1],
+  ['tint','Tint',0,-50,50,1],
+  ['gradeContrast','Contrast',106,50,150,1],
+  ['gradeSaturation','Saturation',108,0,160,1]
 ]
 const defaults=Object.fromEntries(options.map(([key,,value])=>[key,value]))
 const config={...defaults}
@@ -95,6 +100,8 @@ function noiseMap(){
 }
 
 export function createGraphics(renderer,scene,camera,sun,map){
+  // Three.js applies tone mapping only on the final pass to the screen.
+  renderer.toneMapping=T.ACESFilmicToneMapping
   const noise=noiseMap()
   const moon=new T.DirectionalLight(0xa4caff)
   moon.position.set(12,6,-8)
@@ -141,6 +148,7 @@ export function createGraphics(renderer,scene,camera,sun,map){
     camera.updateProjectionMatrix()
   }
   refresh=()=>{
+    renderer.toneMappingExposure=config.exposure/100
     sun.intensity=config.sun*.021
     moon.intensity=config.moon*.014
     sun.castShadow=config.shadows
