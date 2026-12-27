@@ -18,6 +18,7 @@ export async function loadVillage(scene,loader){
   const obstacles=meshes('Village_Buildings','Village_Props')
   const cameraMeshes=[...obstacles,...surfaces]
   const ray=new T.Raycaster(new T.Vector3(),new T.Vector3(0,-1,0))
+  ray.layers.enable(1)
   function height(x,z){
     ray.ray.origin.set(x,30,z)
     const hit=ray.intersectObjects(surfaces,false)[0]
@@ -37,6 +38,7 @@ export async function loadVillage(scene,loader){
     return y
   }
   const sight=new T.Raycaster()
+  sight.layers.enable(1)
   const direction=new T.Vector3()
   function adjustCamera(target,camera){
     direction.subVectors(camera.position,target)

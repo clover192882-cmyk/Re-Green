@@ -1,3 +1,4 @@
+import { createWater } from './water.js'
 import * as T from 'three'
 import { FullScreenQuad } from 'three/addons/postprocessing/Pass.js'
 import fragmentShader from './atmosphere.frag'
@@ -18,6 +19,9 @@ const options=[
   ['samples','Lighting samples',12,4,24,4],
   ['clouds','Cloud coverage',59,0,100,5],
   ['wind','Cloud speed',20,0,100,5],
+  ['absorption','Water absorption',80,0,200,5],
+  ['waterRoughness','Water roughness',16,4,100,2],
+  ['ripples','Water ripples',35,0,100,5],
   ['exposure','ACES Filmic exposure',100,50,150,5],
   ['grading','Color grading',true],
   ['warmth','Temperature',6,-50,50,1],
@@ -135,6 +139,7 @@ export function createGraphics(renderer,scene,camera,sun,map){
     sunDir:{value:sun.position.clone().normalize()},moonDir:{value:moon.position.clone().normalize()},
     size:{value:size},time:{value:0}
   })
+  const renderWater=createWater(scene,map,camera,target,noise,uniforms)
   const quad=new FullScreenQuad(new T.ShaderMaterial({uniforms,fragmentShader,
     vertexShader:'varying vec2 screenUV;void main(){screenUV=uv;gl_Position=vec4(position.xy,0.,1.);}',
     depthTest:false,depthWrite:false
@@ -159,8 +164,7 @@ export function createGraphics(renderer,scene,camera,sun,map){
   window.addEventListener('resize',resize)
   return dt=>{
     uniforms.time.value+=dt*config.wind*.0001
-    renderer.setRenderTarget(target)
-    renderer.render(scene,camera)
+    renderWater(renderer,dt)
     renderer.setRenderTarget(null)
     quad.render(renderer)
   }

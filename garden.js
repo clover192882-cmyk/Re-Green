@@ -39,6 +39,7 @@ function flower(plot){
 export function createGarden(scene,camera,canvas,inventory,keys,blocked,village){
   const plots=new Map()
   const ray=new T.Raycaster()
+  ray.layers.enable(1)
   const marker=new T.Mesh(new T.RingGeometry(.55,.60,40),new T.MeshBasicMaterial({color:0xfffa96,side:T.DoubleSide}))
   marker.rotation.x=-Math.PI/2
   scene.add(marker)
