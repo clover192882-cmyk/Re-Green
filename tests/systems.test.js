@@ -62,7 +62,7 @@ test('a full inventory leaves trash collectible until space is made',()=>{
   const bag=createInventory()
   while(bag.add('bag')){}
   const pickup={userData:{type:'can'},visible:true,position:new Vector3()}
-  const cleanup=createCleanup([pickup],{position:new Vector3()},bag,{update(){}})
+  const cleanup=createCleanup([pickup],{position:new Vector3()},bag)
   cleanup.collect()
   assert.equal(pickup.visible,true)
   bag.recycle(7)

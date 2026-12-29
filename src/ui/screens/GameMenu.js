@@ -1,7 +1,8 @@
+import { createCompletion } from './Completion.js'
 import { createSettings } from './SettingsScreen.js'
 import { controls } from '../../config/controlsConfig.js'
 
-export function createMenus(keys,onPause){
+export function createMenus(keys,onPause,restart,lookAround){
   const panel=document.createElement('div')
   panel.id='gameMenu'
   panel.innerHTML=`
@@ -22,6 +23,7 @@ export function createMenus(keys,onPause){
   pause.innerHTML='<svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><rect x="4" y="2" width="4" height="16" rx="1"/><rect x="12" y="2" width="4" height="16" rx="1"/></svg>'
   document.body.append(panel,pause)
   const settings=createSettings()
+  const completion=createCompletion(restart,lookAround,onPause)
   const buttons=[...panel.querySelectorAll('button')]
   const status=panel.querySelector('[role=status]')
   let state
@@ -62,9 +64,15 @@ export function createMenus(keys,onPause){
   return {
     ready(){panel.inert=false},
     report(message){status.textContent=message},
-    get active(){return state!=='game'},
+    finish(){
+      keys.clear()
+      if(document.pointerLockElement)document.exitPointerLock()
+      onPause()
+      completion.showModal()
+    },
+    get active(){return state!=='game' || completion.open},
     handle(e){
-      if(settings.open)return true
+      if(settings.open || completion.open)return true
       if(state==='game'){
         if(e.code!==controls.pause||e.repeat)return false
         show('pause')

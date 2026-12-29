@@ -4,6 +4,7 @@
 @import './shop.css';
 @import './menu.css';
 @import './controls.css';
+@import './restoration.css';
 * {
   box-sizing: border-box;
 }

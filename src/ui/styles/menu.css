@@ -76,8 +76,7 @@
 #pause {
   position: fixed;
   top: var(--edge);
-  left: 50%;
-  transform: translateX(-50%);
+  right: var(--edge);
   width: 46px;
   height: 46px;
   border-radius: var(--radius);
@@ -146,12 +145,12 @@
 }
 
 .planting #guide {
-  top: calc(var(--edge) + 54px);
+  top: calc(var(--edge) + 92px);
 }
 
 @media(max-width:860px) {
   .planting #guide {
-    top: 92px;
+    top: 104px;
   }
 }
 

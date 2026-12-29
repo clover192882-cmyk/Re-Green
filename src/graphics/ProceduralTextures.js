@@ -1,3 +1,5 @@
+import { createRelief } from './SurfaceRelief.js'
+import reliefFragment from './shaders/relief.frag'
 import terrainColor from './shaders/terrain.frag'
 import * as T from 'three'
 
@@ -28,16 +30,34 @@ export function noiseMap(){
 }
 
 export function textureVillage(map,uniforms,noise){
-  const seen=new Set()
+  const kinds={
+    Island_Terrain:'ground',Village_Paths:'stone',Bridge:'timber',
+    Village_Props:'timber',Village_Buildings:'plaster'
+  }
+  const tiles=new Map()
   map.traverse(o=>{
-    if(!o.isMesh || seen.has(o.material) || o.name.includes('Water'))return
-    seen.add(o.material)
+    if(!o.isMesh || o.name.includes('Water'))return
+    // The GLB shares one material between buildings, foliage, props and the bridge.
+    const kind=kinds[o.name]
+    if(kind && !tiles.has(kind))tiles.set(kind,createRelief(kind,noise))
+    const tile=tiles.get(kind)
+    o.material=o.material.clone()
+    o.material.customProgramCacheKey=()=>tile?'village-relief':'village-color'
     o.material.onBeforeCompile=shader=>{
+      if(tile){
+        shader.uniforms.normalStrength=uniforms.normalStrength
+        shader.uniforms.parallax=uniforms.parallax
+        shader.uniforms.reliefMap={value:tile.texture}
+        shader.uniforms.reliefScale={value:new T.Vector2(1/tile.width,tile.height/tile.width)}
+        shader.fragmentShader='uniform sampler2D reliefMap; uniform vec2 reliefScale; uniform float normalStrength,parallax;\n'
+          +shader.fragmentShader.replace('#include <normal_fragment_maps>',reliefFragment)
+      }
+      shader.uniforms.greenery=uniforms.greenery
       shader.uniforms.detail=uniforms.detail
       shader.uniforms.grain={value:noise}
       shader.uniforms.cloudShadow=uniforms.cloudShadow
       shader.vertexShader='varying vec3 surfacePos;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nsurfacePos=(modelMatrix*vec4(position,1.)).xyz;')
-      shader.fragmentShader='varying vec3 surfacePos; uniform float detail; uniform sampler2D grain, cloudShadow;\n'
+      shader.fragmentShader='varying vec3 surfacePos; uniform float detail,greenery; uniform sampler2D grain, cloudShadow;\n'
         +shader.fragmentShader.replace('#include <color_fragment>',terrainColor)
           .replace('#include <lights_fragment_end>',`#include <lights_fragment_end>
             reflectedLight.directDiffuse*=texture2D(cloudShadow,surfacePos.xz*.01+.5).rgb;`)

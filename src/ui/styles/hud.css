@@ -136,7 +136,7 @@ kbd {
 }
 
 @media(max-height:460px) {
-  .planting header {
+  .planting header section {
     display: none;
   }
   #guide {

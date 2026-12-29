@@ -11,4 +11,5 @@ export const inventoryConfig = {
 }
 
 export const interaction = { pickup: 1.65, shop: 2.85, npcRadius: 0.48, plotSize: 1.2 }
+export const restorationConfig = { phases: 4, perTask: 5 }
 export const autosaveMs = 3000

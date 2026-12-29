@@ -7,7 +7,12 @@ export function createCameraController(canvas,camera,player,village,garden){
   const {cameraHeight,cameraDistance,sensitivity,minPitch,maxPitch}=config
   const distance=Math.hypot(cameraHeight,cameraDistance)
   const up=new T.Vector3(0,1,0), cameraTarget=new T.Vector3()
-  let yaw,pitch
+  const previous=new T.Vector3()
+  let yaw,pitch,phase=0,bob=0
+  function resetMotion(){
+    previous.copy(player.position)
+    phase=bob=0
+  }
   function look(dx,dy){
     const first=graphics.perspective==='first'
     yaw-=dx*sensitivity
@@ -20,17 +25,25 @@ export function createCameraController(canvas,camera,player,village,garden){
   document.addEventListener('mousemove',e=>{
     if(document.pointerLockElement===canvas)look(e.movementX,e.movementY)
   })
-  function update(){
+  function update(dt){
+    const distanceMoved=Math.hypot(player.position.x-previous.x,player.position.z-previous.z)
+    previous.copy(player.position)
+    // Use actual ground travel so blocked movement never shakes the view.
+    const walking=graphics.bobbing && !garden.active && player.position.y===player.floor && distanceMoved>.0001
+    if(walking)phase=(phase+distanceMoved*4.1)%(Math.PI*2)
+    const amplitude=graphics.perspective==='first' ? .033 : .046
+    bob=T.MathUtils.damp(bob,walking?Math.sin(phase)*amplitude:0,18,dt)
+    const y=player.position.y+bob
     if(graphics.perspective==='first'){
       camera.layers.disable(2)
-      camera.position.set(player.position.x,player.floor+1.62,player.position.z)
+      camera.position.set(player.position.x,y+1.62,player.position.z)
       camera.rotation.set(-(garden.active?Math.max(pitch,.68):pitch),yaw,0,'YXZ')
       camera.updateMatrixWorld()
       return
     }
     camera.layers.enable(2)
     pitch=Math.max(minPitch,pitch)
-    cameraTarget.set(player.position.x,player.floor+1,player.position.z)
+    cameraTarget.set(player.position.x,y+1,player.position.z)
     // Keep the sky in the walking view and the ground in reach when planting.
     const angle=garden.active?Math.max(pitch,Math.atan2(cameraHeight,cameraDistance)):pitch
     camera.position.set(0,distance*Math.sin(angle),distance*Math.cos(angle))
@@ -43,8 +56,8 @@ export function createCameraController(canvas,camera,player,village,garden){
   return {
     update,look,
     get yaw(){return yaw},
-    reset(){yaw=0;pitch=.20},
+    reset(){yaw=0;pitch=.20;resetMotion()},
     snapshot(){return {yaw,pitch}},
-    restore(data){yaw=data.yaw;pitch=data.pitch}
+    restore(data){yaw=data.yaw;pitch=data.pitch;resetMotion()}
   }
 }

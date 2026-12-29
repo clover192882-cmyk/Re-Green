@@ -5,7 +5,11 @@
 
 <body>
 <header><section><small>Re:Green</small>Medvil Village</section>
-<section><small>Cleanup</small><span id="count"></span><progress max="1" value="0"></progress></section></header>
+<div id="restoration">
+  <div><label for="greenProgress">Re-green the village</label><span id="count" aria-live="polite"></span></div>
+  <progress id="greenProgress" max="1" value="0"></progress>
+  <div id="tasks" aria-live="polite"><span id="planted"></span><span id="collected"></span></div>
+</div></header>
 <output>Loading village…</output>
 
 <script type="module" src="/src/main.js"></script>

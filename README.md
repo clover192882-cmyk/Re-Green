@@ -12,7 +12,7 @@ Use `npm run build` to produce the static site in `dist/`.
 | Directory | Responsibility |
 | --- | --- |
 | `src/core` | Startup, game loop, input routing, asset loading and state |
-| `src/player` | Movement, character animation and third-person camera |
+| `src/player` | Movement, character animation and both camera perspectives |
 | `src/world` | Medvil scene setup, terrain queries, collisions and lights |
 | `src/entities` | Villagers, litter models, planted seeds and flowers |
 | `src/systems` | Inventory, recycling, planting, pickup, trading and autosave |
@@ -31,8 +31,19 @@ Start at `src/main.js` and `src/core/Game.js`. See [the development guide](docs/
 
 ## Play
 
+Re-green the village in **four phases**. In each phase, **plant five seeds**
+in separate plots and **pick up five pieces of rubbish**, in either order.
+The two counters reset together when both reach five. Extra actions stay in
+the current phase. Watering starts flower growth. Recycling gives coins
+without undoing pickups. Buy extra soil and seeds at the market as needed.
+Each completed phase clears debris and restores more color.
+After the fourth phase the remaining litter disappears. Choose **Look around** to continue
+with the restored village or **Restart** to reset the game and its save.
+
 Move with WASD, hold either Shift key to sprint, and press Space to jump.
-Click the scene to capture the mouse.
+Both camera views follow jumps. Turn off Camera bobbing in **Settings > Graphics**
+to remove the movement sway. Click the scene to capture the mouse.
+Pause with Esc or the upper-right button.
 Collect litter with C. Open the backpack with I and right-click waste to recycle it.
 Visit a stall and press B to buy supplies. Switch modes with Tab.
 Select a plot and use number keys 1–5 to select a hotbar item.
@@ -74,6 +85,13 @@ light volume. The sky worker estimates diffuse light reflected by the static
 village using one-metre cells, vertex colors and the current sun and moon.
 Dynamic characters and pickups receive this bounce. They do not contribute
 to the static volume. Fine features can lose detail at the grid resolution.
+
+Ground, paving stones, timber and plaster use repeating normal and height maps
+generated at startup. Close surfaces use up to five parallax occlusion steps.
+The effect fades between 5 and 11 metres, and normal detail fades between 14
+and 31 metres. Silhouettes and collision geometry stay unchanged. Under
+**Settings > Graphics**, set **Parallax depth** to zero for a cheaper view
+or adjust **Normal map strength** to change the lighting detail.
 
 Planar reflections use a second camera mirrored across the river. Its buffer
 is half resolution, capped at 768 pixels on the long edge. A clipping plane

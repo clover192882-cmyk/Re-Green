@@ -8,7 +8,7 @@ import { createPlantingPrompt } from '../ui/components/PlantingPrompt.js'
 
 const spacing=interaction.plotSize
 
-export function createGarden(scene,camera,canvas,inventory,backpack,keys,blocked,village){
+export function createGarden(scene,camera,canvas,inventory,backpack,keys,blocked,village,restoration){
   const plots=new Map()
   const ray=new T.Raycaster()
   ray.layers.enable(1)
@@ -48,8 +48,11 @@ export function createGarden(scene,camera,canvas,inventory,backpack,keys,blocked
   }
   function perform(){
     if(!available())return
-    apply(target,inventory.held,marker.position.x,marker.position.z)
+    const type=inventory.held
+    apply(target,type,marker.position.x,marker.position.z)
     inventory.consume()
+    if(soils[type])restoration.updateClutter()
+    if(seeds[type])restoration.plant()
     prompt.hideAction()
   }
   function apply(key,type,x,z){
@@ -58,6 +61,7 @@ export function createGarden(scene,camera,canvas,inventory,backpack,keys,blocked
     else if(type==='bucket')water(plots.get(key))
   }
   return {
+    get plots(){return plots},
     snapshot(){
       return Array.from(plots,([key,{soil,seed,elapsed}])=>({key,soil,seed,elapsed}))
     },
@@ -88,6 +92,7 @@ export function createGarden(scene,camera,canvas,inventory,backpack,keys,blocked
       }
       this.tick(0)
     },
+    explore(){setMode(false)},
     get active(){return active},
     handle(e){
       if(e.code===controls.mode){

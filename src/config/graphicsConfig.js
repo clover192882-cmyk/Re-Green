@@ -1,8 +1,11 @@
 export const options=[
   ['perspective','View perspective','third'],
+  ['bobbing','Camera bobbing',true],
   ['resolution','Resolution scale',100,50,100,5],
   ['shadows','Dynamic shadows',true],
   ['detail','Procedural texture strength',45,0,100,5],
+  ['normalStrength','Normal map strength',65,0,100,5],
+  ['parallax','Parallax depth',65,0,100,5],
   ['hour','Solar time',6.75,0,23.75,.25],
   ['cycle','Run day cycle',false],
   ['sun','Sunlight',100,0,160,5],

@@ -3,7 +3,7 @@ import { mobile } from '../../config/mobile.js'
 import { setControlIcon } from './ControlIcons.js'
 import { config,togglePerspective,onGraphicsChange } from '../../config/graphicsConfig.js'
 
-export function createTouchControls({canvas,view,player,shop,cleanup,garden,reset,paused}){
+export function createTouchControls({canvas,view,player,shop,cleanup,garden,paused}){
   document.body.classList.toggle('mobile',mobile.enabled)
   const pad=document.createElement('div')
   pad.id='touchPad'
@@ -15,7 +15,6 @@ export function createTouchControls({canvas,view,player,shop,cleanup,garden,rese
     <div id="touchActions">
       <button id="touchCollect" hidden>Pick up</button>
       <button id="touchShop" hidden>Shop</button>
-      <button id="touchReplay" hidden>Play again</button>
     </div>`
   document.body.append(pad)
   const get=id=>pad.querySelector('#'+id)
@@ -94,11 +93,9 @@ export function createTouchControls({canvas,view,player,shop,cleanup,garden,rese
   get('touchView').onclick=togglePerspective
   get('touchCollect').onclick=()=>cleanup.collect()
   get('touchShop').onclick=()=>shop.openNearby()
-  get('touchReplay').onclick=()=>{cancel();reset()}
   return {axis,cancel,get sprinting(){return sprinting},update(){
     if(!mobile.enabled)return
     get('touchCollect').hidden=garden.active || !cleanup.nearby()
     get('touchShop').hidden=garden.active || !shop.near
-    get('touchReplay').hidden=garden.active || !cleanup.complete
   }}
 }

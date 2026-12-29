@@ -1,0 +1,97 @@
+#restoration {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(338px,calc(100vw - 148px));
+  padding: 9px 16px 10px;
+  background: linear-gradient(120deg,#103c31f5,#15332bf5);
+  border: 1px solid #dcffcd40;
+  border-radius: 18px;
+  box-shadow: 0 5px 20px #11261b38;
+}
+#restoration div {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:6px;
+  font-size:15px;
+  line-height:20px;
+}
+#count {color:var(--positive);white-space:nowrap}
+#restoration #tasks {font-size:13px;line-height:17px;margin-top:6px;color:#e3efe7}
+#tasks .done {color:var(--positive)}
+#greenProgress {
+  appearance:none;
+  width:100%;
+  height:9px;
+  margin:6px 0 0;
+  mask-image:repeating-linear-gradient(to right,#000 0 calc(25% - 1.5px),transparent calc(25% - 1.5px) calc(25% + 1.5px),#000 calc(25% + 1.5px) 25%);
+  border:none;
+  border-radius:6px;
+  background:#071f1b;
+  overflow:hidden;
+}
+#greenProgress::-webkit-progress-bar {background:#071f1b}
+#greenProgress::-webkit-progress-value {
+  background:linear-gradient(90deg,#65cc83,#cff584);
+  border-radius:6px;
+  transition:width .4s;
+}
+#greenProgress::-moz-progress-bar {background:#adf58a;border-radius:6px}
+#completion {
+  width:min(430px,var(--available));
+  max-height:calc(100dvh - 2 * var(--edge));
+  border:1px solid #cef59766;
+  border-radius:26px;
+  background:radial-gradient(ellipse at 50% 0%,#28654a,#11382e 70%);
+  text-align:center;
+  color:white;
+  padding:clamp(18px,4vw,32px);
+  box-shadow:0 18px 80px #001f1a66;
+}
+#completion::backdrop {background:#0b201c80;backdrop-filter:blur(5px)}
+#completion .sprout {
+  display:grid;
+  place-items:center;
+  margin:0 auto 16px;
+  width:66px;
+  height:66px;
+  border-radius:50%;
+  background:var(--positive);
+  color:var(--panel);
+}
+.sprout svg {width:38px}
+#completion h2 {margin:10px auto 26px;font-size:clamp(22px,4vw,30px);line-height:1.2}
+.choices {display:flex;gap:10px}
+.choices button {
+  flex:1;
+  cursor:pointer;
+  font:700 15px system-ui;
+  color:white;
+  background:#ffffff14;
+  border:1px solid #ffffff35;
+  border-radius:13px;
+  min-height:48px;
+}
+.choices button:last-child {background:var(--positive);color:var(--panel)}
+.choices button:hover,.choices button:focus-visible {outline:2px solid var(--accent);outline-offset:2px}
+@media(max-width:760px) {
+  header section {display:none}
+}
+@media(max-width:520px),(max-height:460px) {
+  #restoration {width:min(282px,calc(100vw - 136px));padding:6px 10px 7px;border-radius:14px}
+  #restoration div {font-size:12px;line-height:16px}
+  #greenProgress {height:7px;margin-top:6px}
+  #restoration #tasks {font-size:11px;line-height:14px;margin-top:4px}
+  .planting #guide {top:82px}
+}
+@media(max-width:350px) {
+  #restoration {width:calc(100vw - 128px);padding-inline:8px}
+  #restoration div {font-size:11px}
+}
+@media(max-height:400px) {
+  #completion {padding:16px}
+  #completion .sprout {width:46px;height:46px;margin-bottom:10px}
+  #completion h2 {margin-bottom:16px}
+}

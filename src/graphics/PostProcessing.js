@@ -9,13 +9,14 @@ import * as T from 'three'
 import { FullScreenQuad } from 'three/addons/postprocessing/Pass.js'
 import fragmentShader from './shaders/atmosphere.frag'
 
-export async function createGraphics(renderer,scene,camera,lighting,map,updateVisibility){
+export async function createGraphics(renderer,scene,camera,lighting,map,updateVisibility,greenery){
   // Three.js applies tone mapping only on the final pass to the screen.
   renderer.toneMapping=T.ACESFilmicToneMapping
   const noise=noiseMap()
   const uniforms=Object.fromEntries(options.map(([key])=>[key,{value:config[key]}]))
   const daylight=createDaylight(lighting,uniforms,config,map)
   const cloudLayer=createClouds(uniforms)
+  uniforms.greenery=greenery
   textureVillage(map,uniforms,noise)
   receiveBounce(scene,uniforms)
   const size=new T.Vector2()
