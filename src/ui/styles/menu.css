@@ -1,0 +1,216 @@
+.inMenu :is(header,footer,output,#inventory,#mode,#guide,#plotAction),.packing #pause {
+  display: none;
+}
+
+#gameMenu {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(90deg,#062d29ed,#0a352e99 36%,transparent 80%);
+  overflow: auto;
+  z-index: 4;
+}
+
+#gameMenu[data-screen="home"] {
+  background: linear-gradient(90deg,#031f265c,transparent 68%),url('/assets/images/home-forest.png') center / cover no-repeat #123c32;
+}
+
+#gameMenu[data-screen="pause"] {
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+#gameMenu:not([hidden]) {
+  display: flex;
+}
+
+.menuContent {
+  margin: auto 0;
+  padding: var(--edge) max(var(--edge),8vw);
+  text-shadow: 0 3px 12px #142f2677;
+}
+
+#gameMenu h1 {
+  font: 900 clamp(48px,min(10vw,15vh),140px)/1 system-ui;
+  letter-spacing: -.025em;
+  margin: 0 0 clamp(24px,6vh,70px);
+}
+
+#gameMenu nav {
+  display: grid;
+  justify-items: start;
+  gap: clamp(6px,1.3vh,18px);
+}
+
+#gameMenu button {
+  position: relative;
+  background: transparent;
+  border: 0;
+  padding: 4px 0;
+  color: white;
+  font: 700 clamp(18px,min(3vw,4vh),38px)/1.25 system-ui;
+  text-shadow: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+
+#gameMenu button.chosen {
+  color: var(--accent);
+}
+
+#gameMenu button.chosen:before {
+  content: '';
+  position: absolute;
+  left: -.8em;
+  top: 50%;
+  transform: translateY(-50%);
+  border: .28em solid transparent;
+  border-left: .4em solid currentColor;
+}
+
+#gameMenu [role=status] {
+  height: 44px;
+  max-width: 420px;
+  margin-top: 16px;
+}
+
+#pause {
+  position: fixed;
+  top: var(--edge);
+  left: 50%;
+  transform: translateX(-50%);
+  width: 46px;
+  height: 46px;
+  border-radius: var(--radius);
+  background: #143931ed;
+  color: white;
+  border: 1px solid #ffffff42;
+  cursor: pointer;
+}
+
+#pause svg {
+  vertical-align: middle;
+}
+
+#pause:hover {
+  color: var(--accent);
+}
+
+#settings {
+  width: min(540px,var(--available));
+  height: min(380px,calc(100dvh - 2 * var(--edge)));
+  padding: var(--pad);
+  background: var(--panel);
+  color: white;
+  border: 1px solid #ffffff42;
+  border-radius: 20px;
+}
+
+#settings::backdrop {
+  background: #071f1dcc;
+  backdrop-filter: blur(5px);
+}
+
+#settings div,#settings nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+#settings h2 {
+  margin: 0;
+}
+
+#settings nav {
+  margin-top: 20px;
+}
+
+#settings button {
+  background: #ffffff15;
+  border: none;
+  border-radius: 10px;
+  color: white;
+  font: 600 15px system-ui;
+  padding: 10px;
+  cursor: pointer;
+}
+
+#settings nav button {
+  flex: 1;
+  padding: 10px 4px;
+}
+
+#settings [aria-pressed=true] {
+  color: var(--panel);
+  background: var(--accent);
+}
+
+.planting #guide {
+  top: calc(var(--edge) + 54px);
+}
+
+@media(max-width:860px) {
+  .planting #guide {
+    top: 92px;
+  }
+}
+
+@media(max-width:460px) {
+  header section {
+    width: calc(50% - 28px);
+    font-size: 12px;
+    padding: 8px 5px;
+  }
+}
+
+#settings {
+  height: min(570px,calc(100dvh - 2 * var(--edge)));
+  overflow: hidden;
+}
+
+#settings[open] {
+  display: grid;
+  grid-template-rows: 40px 40px minmax(0,1fr);
+  gap: 14px;
+}
+
+#settings nav {
+  margin: 0;
+}
+
+#graphics {
+  overflow: auto;
+  padding-right: 8px;
+  scrollbar-color: #9ac888 #12362b;
+}
+
+#graphics label {
+  display: grid;
+  grid-template-columns: 1fr 32% 48px;
+  align-items: center;
+  gap: 6px;
+  min-height: 42px;
+  border-bottom: 1px solid #ffffff1c;
+  font-size: 14px;
+}
+
+#graphics input {
+  accent-color: var(--accent);
+  min-width: 0;
+}
+
+#graphics input[type=checkbox] {
+  justify-self: end;
+  width: 18px;
+  height: 18px;
+}
+
+#graphics span {
+  text-align: right;
+  color: #d2f6b5;
+  font-size: 12px;
+}
+
+#graphics button {
+  margin: 12px 0;
+}

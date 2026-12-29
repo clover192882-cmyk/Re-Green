@@ -1,0 +1,22 @@
+@import './variables.css';
+@import './hud.css';
+@import './inventory.css';
+@import './shop.css';
+@import './menu.css';
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  font: 600 16px system-ui;
+  color: var(--text);
+  background: #26453d;
+  font-variant-numeric: tabular-nums;
+}
+
+canvas {
+  display: block;
+  touch-action: none;
+}

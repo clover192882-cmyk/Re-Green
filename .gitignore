@@ -5,3 +5,6 @@ dist/
 .env
 .env.*
 *.bundle
+
+releases/
+*.blend[0-9]

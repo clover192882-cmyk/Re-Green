@@ -1,0 +1,12 @@
+:root {
+  --panel: #143931;
+  --accent: #ffcf19;
+  --positive: #cef597;
+  --text: #fff;
+  --radius: 14px;
+  --edge: 24px;
+  --pad: 16px;
+  --available: calc(100vw - 2 * var(--edge));
+  --hot: min(64px,calc((var(--available) - 48px) / 6));
+  --above-bar: calc(var(--edge) + var(--hot) + 30px);
+}
