@@ -1,3 +1,4 @@
+import { mobile } from '../../config/mobile.js'
 import { items as definitions } from '../../data/items.js'
 import { controls,keyLabel } from '../../config/controlsConfig.js'
 import { inventoryConfig as config } from '../../config/gameConfig.js'
@@ -17,7 +18,7 @@ export function createInventoryUI(keys,inventory){
   document.body.append(root)
   const get=id=>root.querySelector('#'+id)
   const pack=get('pack'), menu=get('actions'), more=get('more')
-  let source=null
+  let source=null,pending=null
   const {items}=inventory
   root.style.setProperty('--columns',config.columns)
   const slots=items.map((_,i)=>{
@@ -25,7 +26,14 @@ export function createInventoryUI(keys,inventory){
     b.className='slot'
     if(i<config.hotbar)get('bar').insertBefore(b,more)
     else get('grid').append(b)
-    b.onclick=()=>select(i)
+    b.onclick=()=>{
+      if(!mobile.enabled || pack.hidden)return select(i)
+      const from=pending
+      pending=null
+      if(from!==null && from!==i)return inventory.swap(from,i)
+      if(from===null && items[i])pending=i
+      select(i)
+    }
     b.oncontextmenu=e=>{
       e.preventDefault()
       if(pack.hidden)return
@@ -75,16 +83,28 @@ export function createInventoryUI(keys,inventory){
     inventory.select(i)
     slots.forEach((b,n)=>b.classList.toggle('selected',n===i))
     const item=items[i]
+    if(mobile.enabled && !pack.hidden){
+      const details=get('details')
+      details.textContent=pending===null?'Tap an item to move it':describe(item)+' - Tap destination'
+      if(definitions[item?.type]?.recyclable){
+        const recycle=document.createElement('button')
+        recycle.textContent='Recycle +'+config.recycleReward
+        recycle.onclick=()=>{pending=null;inventory.recycle(i)}
+        details.replaceChildren(describe(item)+' ',recycle)
+      }
+      return
+    }
     const hint=definitions[item?.type]?.recyclable?'Right-click to recycle':item?.type==='bucket'?'One bucket waters one plant':'Select in hotbar to plant'
     get('details').textContent=item?describe(item)+' · '+hint:'Drag items between slots'
   }
   function render(){
     const {coins,selected}=inventory
-    slots.forEach((b,i)=>drawSlot(b,i,items[i],!pack.hidden))
+    slots.forEach((b,i)=>drawSlot(b,i,items[i],!pack.hidden && !mobile.enabled))
     get('coins').textContent=coins+(coins===1?' coin':' coins')
     select(selected)
   }
   function toggle(){
+    pending=null
     keys.clear()
     cancelDrag()
     pack.hidden=!pack.hidden

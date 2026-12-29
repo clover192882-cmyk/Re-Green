@@ -1,9 +1,10 @@
 export const controls = {
   forward: 'KeyW', back: 'KeyS', left: 'KeyA', right: 'KeyD',
-  jump: 'Space', reset: 'KeyR', collect: 'KeyC', shop: 'KeyB',
+  jump: 'Space', sprint: 'ShiftLeft', sprintRight: 'ShiftRight', reset: 'KeyR', collect: 'KeyC', shop: 'KeyB',
   inventory: 'KeyI', mode: 'Tab', soil: 'KeyP', plant: 'KeyS', water: 'KeyS',
-  pause: 'Escape'
+  pause: 'Escape', perspective: 'KeyV'
 }
 export function keyLabel(code) {
+  if(code===controls.sprint || code===controls.sprintRight)return 'Shift'
   return code.replace(/^Key/, '')
 }

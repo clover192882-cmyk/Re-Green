@@ -1,4 +1,6 @@
 import * as T from 'three'
+import { config as graphics } from '../config/graphicsConfig.js'
+import { mobile } from '../config/mobile.js'
 import { playerConfig as config } from '../config/gameConfig.js'
 
 export function createCameraController(canvas,camera,player,village,garden){
@@ -6,35 +8,42 @@ export function createCameraController(canvas,camera,player,village,garden){
   const distance=Math.hypot(cameraHeight,cameraDistance)
   const up=new T.Vector3(0,1,0), cameraTarget=new T.Vector3()
   let yaw,pitch
-  const hint=document.querySelector('#look')
-  canvas.addEventListener('click',async ()=>{
-    if(garden.active || document.pointerLockElement===canvas)return
-    try{
-      await canvas.requestPointerLock()
-    }catch{
-      hint.textContent='Click again to look'
-    }
-  })
-  document.addEventListener('pointerlockchange',()=>{
-    hint.textContent=document.pointerLockElement===canvas?'Esc to release':'Click to look'
+  function look(dx,dy){
+    const first=graphics.perspective==='first'
+    yaw-=dx*sensitivity
+    pitch=T.MathUtils.clamp(pitch+dy*sensitivity,first?-1.45:minPitch,maxPitch)
+  }
+  canvas.addEventListener('click',async e=>{
+    if(garden.active || document.pointerLockElement===canvas || e.pointerType==='touch' || mobile.enabled)return
+    try{await canvas.requestPointerLock()}catch{ /* The player can retry on the next click. */ }
   })
   document.addEventListener('mousemove',e=>{
-    if(document.pointerLockElement!==canvas)return
-    yaw-=e.movementX*sensitivity
-    pitch=T.MathUtils.clamp(pitch+e.movementY*sensitivity,minPitch,maxPitch)
+    if(document.pointerLockElement===canvas)look(e.movementX,e.movementY)
   })
   function update(){
+    if(graphics.perspective==='first'){
+      camera.layers.disable(2)
+      camera.position.set(player.position.x,player.floor+1.62,player.position.z)
+      camera.rotation.set(-(garden.active?Math.max(pitch,.68):pitch),yaw,0,'YXZ')
+      camera.updateMatrixWorld()
+      return
+    }
+    camera.layers.enable(2)
+    pitch=Math.max(minPitch,pitch)
     cameraTarget.set(player.position.x,player.floor+1,player.position.z)
-    camera.position.set(0,distance*Math.sin(pitch),distance*Math.cos(pitch))
+    // Keep the sky in the walking view and the ground in reach when planting.
+    const angle=garden.active?Math.max(pitch,Math.atan2(cameraHeight,cameraDistance)):pitch
+    camera.position.set(0,distance*Math.sin(angle),distance*Math.cos(angle))
       .applyAxisAngle(up,yaw).add(cameraTarget)
     village.adjustCamera(cameraTarget,camera)
+    if(!garden.active)cameraTarget.y+=.63*(1-T.MathUtils.smoothstep(angle,.20,.45))*camera.position.distanceTo(cameraTarget)/distance
     camera.lookAt(cameraTarget)
     camera.updateMatrixWorld()
   }
   return {
-    update,
+    update,look,
     get yaw(){return yaw},
-    reset(){yaw=0;pitch=Math.atan2(cameraHeight,cameraDistance)},
+    reset(){yaw=0;pitch=.20},
     snapshot(){return {yaw,pitch}},
     restore(data){yaw=data.yaw;pitch=data.pitch}
   }

@@ -1,3 +1,4 @@
+import { controlsPanel } from '../components/ControlsPanel.js'
 import { graphicsPanel } from '../components/GraphicsPanel.js'
 
 export function createSettings(){
@@ -8,10 +9,10 @@ export function createSettings(){
     <nav><button>Graphics</button><button>Controls</button><button>Audio</button></nav>`
   document.body.append(settings)
   settings.querySelector('button').onclick=()=>settings.close()
-  graphicsPanel(settings)
+  const panels=[graphicsPanel(settings),controlsPanel(settings)]
   const tabs=settings.querySelectorAll('nav button')
   for(const tab of tabs)tab.onclick=()=>{
-    settings.querySelector('#graphics').hidden=tab!==tabs[0]
+    panels.forEach((panel,i)=>panel.hidden=tab!==tabs[i])
     for(const b of tabs)b.setAttribute('aria-pressed',b===tab)
   }
   tabs[0].click()

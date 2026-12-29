@@ -14,10 +14,14 @@ export function createShop(ui,keys,player){
         return true
       }
       if(!allowed || !this.near || e.code!==controls.shop || e.repeat)return false
+      this.openNearby()
+      return true
+    },
+    openNearby(){
+      if(ui.open || !this.near)return
       keys.clear()
       if(document.pointerLockElement)document.exitPointerLock()
       ui.show()
-      return true
     }
   }
 }

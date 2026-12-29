@@ -1,6 +1,8 @@
+import { setControlIcon } from './ControlIcons.js'
+import { mobile } from '../../config/mobile.js'
 import { soils } from '../../data/soils.js'
 import { seeds } from '../../data/plants.js'
-import { controls,keyLabel } from '../../config/controlsConfig.js'
+import { keyLabel } from '../../config/controlsConfig.js'
 
 export function createPlantingPrompt(toggle,perform){
   const mode=document.createElement('button'), action=document.createElement('button'), guide=document.createElement('div')
@@ -12,12 +14,12 @@ export function createPlantingPrompt(toggle,perform){
   action.onclick=perform
   function setMode(on){
     document.body.classList.toggle('planting',on)
-    mode.innerHTML='<kbd>'+keyLabel(controls.mode)+'</kbd>'+(on?'Explore':'Planting')
+    setControlIcon(mode,on?'explore':'plant',on?'Switch to exploration':'Switch to planting')
     action.hidden=true
     guide.hidden=!on
   }
   function showSelection(camera,marker,target,plot,option,inventory){
-    let text='Click the ground to select a plot'
+    let text=mobile.enabled?'Tap the ground to select a plot':'Click the ground to select a plot'
     if(target){
       text=plot?soils[plot.soil].name+' · Select seeds':'Select soil in the hotbar'
       if(!plot && option)text=soils[inventory.held].name

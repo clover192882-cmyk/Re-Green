@@ -3,7 +3,7 @@ import { seeds, growthSeconds } from '../data/plants.js'
 import { soils } from '../data/soils.js'
 
 function part(parent,geometry,color,x,y,z){
-  const mesh=new T.Mesh(geometry,new T.MeshStandardMaterial({color,flatShading:true}))
+  const mesh=new T.Mesh(geometry,new T.MeshLambertMaterial({color,flatShading:true}))
   mesh.position.set(x,y,z)
   mesh.castShadow=true
   parent.add(mesh)

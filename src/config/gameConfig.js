@@ -1,5 +1,5 @@
 export const playerConfig = {
-  speed: 3.6, jumpSpeed: 6, gravity: 18, maxStep: 0.35,
+  speed: 3.6, sprintMultiplier: 1.65, jumpSpeed: 6, gravity: 18, maxStep: 0.35,
   sensitivity: 0.003, minPitch: -0.13, maxPitch: 1.35,
   cameraHeight: 2.6, cameraDistance: 5.3
 }

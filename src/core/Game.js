@@ -1,3 +1,5 @@
+import { createTouchControls } from '../ui/components/TouchControls.js'
+import { createVisibility } from '../graphics/Visibility.js'
 import { createRenderer } from '../graphics/Renderer.js'
 import { createGraphics } from '../graphics/PostProcessing.js'
 import { loadVillage } from '../world/maps/Medvil.js'
@@ -19,17 +21,18 @@ import { bindInput } from './InputManager.js'
 import { runLoop } from './GameLoop.js'
 
 export async function start(){
-  const {renderer,camera,scene,sun}=createRenderer()
+  const {renderer,camera,scene,lighting}=createRenderer()
   const village=await loadVillage(scene)
-  const render=createGraphics(renderer,scene,camera,sun,village.map)
   const [villagers,trash]=await Promise.all([populate(scene,village),spawnTrash(scene,village)])
+  const updateVisibility=createVisibility(village.map,trash)
   const player=await createPlayer(scene,village,villagers.blocked)
+  const render=await createGraphics(renderer,scene,camera,lighting,village.map,updateVisibility)
   const keys=new Set()
   const hud=createHUD()
   const inventory=createInventory()
   const backpack=createInventoryUI(keys,inventory)
   const shop=createShop(createShopUI(inventory),keys,player)
-  const cleanup=createCleanup(trash,player,inventory,hud)
+  const cleanup=createCleanup(trash.pickups,player,inventory,hud)
   const canvas=renderer.domElement
   const garden=createGarden(scene,camera,canvas,inventory,backpack,keys,villagers.blocked,village)
   const view=createCameraController(canvas,camera,player,village,garden)
@@ -41,12 +44,18 @@ export async function start(){
   bindInput({keys,shop,backpack,menus,garden,cleanup,player,reset:state.reset})
 
   const paused=()=>menus.active || backpack.open || shop.open
-  runLoop(renderer,paused,(dt,elapsed)=>{
+  const touch=createTouchControls({canvas,view,player,shop,cleanup,garden,reset:state.reset,paused})
+  runLoop(renderer,()=>{
+    const blocked=paused()
+    if(blocked)touch.cancel()
+    return blocked
+  },(dt,elapsed)=>{
     villagers.tick(dt)
-    player.tick(dt,keys,view.yaw)
+    player.tick(dt,keys,view.yaw,touch.axis,touch.sprinting)
+    touch.update()
     view.update()
     garden.tick(elapsed)
     hud.showPrompt(garden,shop,cleanup)
-    render(dt)
+    render(elapsed)
   })
 }

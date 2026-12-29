@@ -1,3 +1,4 @@
+import { togglePerspective } from '../config/graphicsConfig.js'
 import { controls } from '../config/controlsConfig.js'
 
 export function bindInput({keys,shop,backpack,menus,garden,cleanup,player,reset}){
@@ -8,6 +9,7 @@ export function bindInput({keys,shop,backpack,menus,garden,cleanup,player,reset}
     keys.add(e.code)
     if(e.code===controls.jump)e.preventDefault()
     if(e.repeat)return
+    if(e.code===controls.perspective)togglePerspective()
     if(e.code===controls.reset)reset()
     if(e.code===controls.jump)player.jump()
     if(!garden.active && e.code===controls.collect)cleanup.collect()

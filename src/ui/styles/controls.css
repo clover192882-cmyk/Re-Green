@@ -1,0 +1,132 @@
+#graphics select {
+  grid-column: 2;
+  background: #295548;
+  color: white;
+  border: 1px solid #ffffff45;
+  border-radius: 8px;
+  font: inherit;
+  min-width: 0;
+  padding: 6px 3px;
+}
+#controls {
+  overflow: auto;
+  padding-right: 8px;
+  scrollbar-color: #9ac888 #12362b;
+}
+#controls label,#controls p {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 0;
+  margin: 0;
+  font-size: 14px;
+  border-bottom: 1px solid #ffffff1c;
+}
+#controls label {font-size:16px;cursor:pointer}
+#controls input {accent-color:var(--accent);width:20px;height:20px}
+#controls h3 {color:var(--accent);font-size:15px;margin:20px 0 4px}
+#controls kbd {text-align:right}
+#controls kbd svg {width:20px;height:20px;vertical-align:middle;margin-right:6px}
+#mode svg,#touchPad svg {width:26px;height:26px;display:block;margin:auto;pointer-events:none}
+#touchPad,.mobile #plotAction kbd {display:none}
+.mobile:not(.inMenu,.packing):not(:has(#shop[open])) #touchPad {display:block}
+.mobile #mode,#touchPad button,#stick {
+  touch-action:none;
+  user-select:none;
+  -webkit-user-select:none;
+  -webkit-tap-highlight-color:transparent;
+}
+.mobile #mode,#touchPad button {
+  color:white;
+  font:700 14px system-ui;
+  border:1px solid #ffffff69;
+  background:#143931e8;
+  border-radius:15px;
+  min-height:44px;
+  padding:7px 14px;
+}
+.mobile {--touch-base:var(--edge)}
+.mobile #mode:active,#touchPad button:active {background:#50713b}
+.mobile #mode,#touchPad #touchView {
+  bottom:var(--touch-base);
+  width:48px;
+  height:48px;
+  padding:8px;
+}
+#stick,#touchView,#touchJump,#touchSprint,#touchActions {position:fixed}
+#stick {
+  left:var(--edge);
+  bottom:calc(var(--touch-base) + 60px);
+  width:clamp(92px,23vmin,124px);
+  aspect-ratio:1;
+  background:#14393170;
+  border:2px solid #ffffff78;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+}
+#stick i {
+  width:39%;
+  height:39%;
+  border-radius:50%;
+  background:#deffb2e0;
+  box-shadow:0 3px 8px #102b2777;
+}
+#touchPad #touchJump {
+  width:72px;
+  height:72px;
+  border-radius:50%;
+  right:var(--edge);
+  bottom:calc(var(--touch-base) + 60px);
+  background:#18392de0;
+  color:#dbffab;
+}
+#touchView {right:var(--edge)}
+#touchPad #touchJump svg {width:32px;height:32px}
+#touchPad #touchSprint {
+  right:calc(var(--edge) + 84px);
+  bottom:calc(var(--touch-base) + 68px);
+  width:56px;
+  height:56px;
+  padding:10px;
+  border-radius:50%;
+}
+#touchPad #touchSprint[aria-pressed=true] {
+  color:var(--panel);
+  background:var(--positive);
+  box-shadow:0 0 0 3px #173a31a6;
+}
+#touchActions {
+  bottom:var(--above-bar);
+  left:50%;
+  transform:translateX(-50%);
+  display:flex;
+  gap:6px;
+}
+#touchActions button,#inventory #details button {
+  background:var(--positive);
+  color:var(--panel);
+  white-space:nowrap;
+}
+#inventory #details button {padding:7px 12px}
+@media(max-width:740px) {
+  .mobile {--touch-base:var(--above-bar)}
+  .mobile #touchActions {left:calc(50% + 13px);flex-direction:column}
+  #touchActions button {padding:6px 9px}
+  .mobile #guide {height:42px;padding:3px 10px}
+}
+@media(max-width:480px) {
+  #graphics label {grid-template-columns:1fr 36% 34px;font-size:13px}
+  #graphics select {grid-column:2/4}
+  #graphics select+span {display:none}
+  #touchPad #touchSprint {right:calc(var(--edge) + 8px);bottom:calc(var(--touch-base) + 144px)}
+  .mobile #touchActions {left:50%}
+  .mobile #guide {top:88px}
+}
+@media(max-height:460px) {
+  .mobile #guide {top:var(--edge);width:calc(50% - 44px);left:var(--edge);transform:none;height:48px;padding:4px 6px;font-size:12px}
+  .mobile #bar {padding:5px}
+  .mobile {--hot:min(40px,calc((100vw - 72px)/6))}
+  .mobile #stick {width:88px}
+}

@@ -8,5 +8,5 @@ export function createRenderer(){
   document.body.append(renderer.domElement)
   renderer.shadowMap.enabled = true
   renderer.shadowMap.type = T.PCFSoftShadowMap
-  return {scene,camera,renderer,sun:addLighting(scene)}
+  return {scene,camera,renderer,lighting:addLighting(scene)}
 }

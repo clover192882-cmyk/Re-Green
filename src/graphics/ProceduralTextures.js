@@ -1,7 +1,7 @@
 import terrainColor from './shaders/terrain.frag'
 import * as T from 'three'
 
-// Repeatable value noise with mipmaps for stone, timber, soil and cloud layers.
+// Repeatable value noise with mipmaps for stone, timber, soil and water.
 export function noiseMap(){
   const n=256,bytes=new Uint8Array(n*n*4)
   let seed=2831
@@ -35,8 +35,12 @@ export function textureVillage(map,uniforms,noise){
     o.material.onBeforeCompile=shader=>{
       shader.uniforms.detail=uniforms.detail
       shader.uniforms.grain={value:noise}
+      shader.uniforms.cloudShadow=uniforms.cloudShadow
       shader.vertexShader='varying vec3 surfacePos;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nsurfacePos=(modelMatrix*vec4(position,1.)).xyz;')
-      shader.fragmentShader='varying vec3 surfacePos; uniform float detail; uniform sampler2D grain;\n'+shader.fragmentShader.replace('#include <color_fragment>',terrainColor)
+      shader.fragmentShader='varying vec3 surfacePos; uniform float detail; uniform sampler2D grain, cloudShadow;\n'
+        +shader.fragmentShader.replace('#include <color_fragment>',terrainColor)
+          .replace('#include <lights_fragment_end>',`#include <lights_fragment_end>
+            reflectedLight.directDiffuse*=texture2D(cloudShadow,surfacePos.xz*.01+.5).rgb;`)
     }
   })
 }

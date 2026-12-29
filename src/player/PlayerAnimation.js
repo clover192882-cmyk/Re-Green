@@ -16,7 +16,8 @@ export function createAnimation(player,clips){
       current=null
       play(actions.Idle)
     },
-    update(dt,walking){
+    update(dt,walking,pace=1){
+      actions.Walk.timeScale=pace
       play(walking?actions.Walk:actions.Idle)
       mixer.update(dt)
     }

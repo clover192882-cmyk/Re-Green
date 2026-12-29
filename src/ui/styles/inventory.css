@@ -11,7 +11,7 @@
   user-select: none;
 }
 
-#inventory [hidden],.packing footer,.packing output {
+#inventory [hidden],.packing output {
   display: none;
 }
 

@@ -1,4 +1,4 @@
-header,footer,output,#guide,#mode,#plotAction {
+header,output,#guide,#mode,#plotAction {
   position: fixed;
   pointer-events: none;
 }
@@ -9,7 +9,7 @@ header {
   justify-content: space-between;
 }
 
-section,footer,output,#guide,#mode,#plotAction {
+section,output,#guide,#mode,#plotAction {
   background: #153c35f5;
   border-radius: 16px;
   padding: 12px var(--pad);
@@ -41,24 +41,10 @@ progress {
   accent-color: #bbef78;
 }
 
-footer,output,#guide {
+output,#guide {
   left: 50%;
   transform: translateX(-50%);
   text-align: center;
-}
-
-footer {
-  width: 620px;
-  height: 34px;
-  bottom: var(--above-bar);
-  font-size: 12px;
-  font-weight: 500;
-  padding: 7px 10px;
-}
-
-#look {
-  display: inline-block;
-  width: 104px;
 }
 
 output {
@@ -89,11 +75,12 @@ kbd {
 }
 
 #mode {
+  width:48px;
   left: var(--edge);
   bottom: var(--edge);
 }
 
-#mode kbd,#plotAction kbd {
+#plotAction kbd {
   background: #cefa91;
   color: var(--panel);
   padding: 3px 7px;
@@ -118,7 +105,7 @@ kbd {
   cursor: crosshair;
 }
 
-.planting footer,.packing footer,.packing output,.packing #mode,.packing #plotAction,.packing #guide {
+.packing output,.packing #mode,.packing #plotAction,.packing #guide {
   display: none;
 }
 
@@ -135,9 +122,6 @@ kbd {
   }
   #guide {
     top: 92px;
-  }
-  footer {
-    display: none;
   }
   output {
     font-size: 14px;
@@ -165,7 +149,7 @@ output.interaction {
   box-shadow: none;
   color: #fff;
   text-shadow: 0 1px 3px #102717,0 0 5px #10271799;
-  bottom: calc(var(--above-bar) + 34px);
+  bottom: var(--above-bar);
   height: 36px;
   padding: 6px 0;
 }

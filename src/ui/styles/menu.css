@@ -1,4 +1,4 @@
-.inMenu :is(header,footer,output,#inventory,#mode,#guide,#plotAction),.packing #pause {
+.inMenu :is(header,output,#inventory,#mode,#guide,#plotAction),.packing #pause {
   display: none;
 }
 

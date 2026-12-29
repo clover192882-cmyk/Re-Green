@@ -15,5 +15,5 @@ vec3 indirect(vec3 p,vec3 normal,vec3 base){
     occlusion+=weight;
     bounce+=texture2D(frame,uv).rgb*weight;
   }
-  return base*(1.-min(.75,ao*.035*occlusion/float(samples)))+base*bounce*gi*.035/float(samples);
+  return base*(1.-min(.75,ao*.035*occlusion/float(samples)))+base*bounce*gi*.012/float(samples);
 }
