@@ -2,7 +2,7 @@ import { mobile } from '../../config/mobile.js'
 import { items as definitions } from '../../data/items.js'
 import { controls,keyLabel } from '../../config/controlsConfig.js'
 import { inventoryConfig as config } from '../../config/gameConfig.js'
-import { drawSlot,describe } from './Hotbar.js'
+import { drawSlot,describe,createHotbarLabel } from './Hotbar.js'
 
 export function createInventoryUI(keys,inventory){
   const root=document.createElement('div')
@@ -74,15 +74,19 @@ export function createInventoryUI(keys,inventory){
     }
     return b
   })
+  const label=createHotbarLabel(get('bar'))
   function cancelDrag(){
     source=null
     slots.forEach(b=>b.classList.remove('target'))
   }
-  function select(i){
+  function select(i,announce=true){
     menu.hidden=true
     inventory.select(i)
     slots.forEach((b,n)=>b.classList.toggle('selected',n===i))
     const item=items[i]
+    if(!pack.hidden || !item || i>=config.hotbar)label.hide()
+    else if(announce)label.show(slots[i],item)
+    else if(item!==label.item)label.hide()
     if(mobile.enabled && !pack.hidden){
       const details=get('details')
       details.textContent=pending===null?'Tap an item to move it':describe(item)+' - Tap destination'
@@ -101,7 +105,7 @@ export function createInventoryUI(keys,inventory){
     const {coins,selected}=inventory
     slots.forEach((b,i)=>drawSlot(b,i,items[i],!pack.hidden && !mobile.enabled))
     get('coins').textContent=coins+(coins===1?' coin':' coins')
-    select(selected)
+    select(selected,false)
   }
   function toggle(){
     pending=null
@@ -132,7 +136,7 @@ export function createInventoryUI(keys,inventory){
         return true
       }
       const digit=Number(e.code.replace('Digit',''))
-      if(digit>=1 && digit<=config.hotbar)select(digit-1)
+      if(!e.repeat && digit>=1 && digit<=config.hotbar)select(digit-1)
       return !pack.hidden
     }
   }

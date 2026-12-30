@@ -34,7 +34,7 @@ export function createTouchControls({canvas,view,player,shop,cleanup,garden,paus
     sprinting=on
     sprint.setAttribute('aria-pressed',String(on))
   }
-  let moveId=null,lookId=null,x,y
+  let moveId=null,lookId=null,x,y,dragging,planting
   function release(){
     axis.set(0,0)
     knob.style.transform=''
@@ -59,17 +59,29 @@ export function createTouchControls({canvas,view,player,shop,cleanup,garden,paus
     if(moveId===e.pointerId)release()
   }
   canvas.addEventListener('pointerdown',e=>{
-    if(!mobile.enabled || lookId!==null || paused() || garden.active)return
+    if(e.button!==0 || lookId!==null || paused() || (!mobile.enabled && !garden.active))return
+    planting=garden.active
+    dragging=false
     lookId=e.pointerId
     x=e.clientX
     y=e.clientY
     canvas.setPointerCapture(lookId)
   })
   canvas.addEventListener('pointermove',e=>{
-    if(e.pointerId!==lookId || paused() || !mobile.enabled || garden.active)return
-    view.look((e.clientX-x)*1.5,(e.clientY-y)*1.5)
+    if(e.pointerId!==lookId || paused() || planting!==garden.active)return
+    const dx=e.clientX-x,dy=e.clientY-y
+    // Ignore small tap jitter without losing the first part of a drag.
+    if(planting && !dragging && Math.hypot(dx,dy)<6)return
+    dragging=true
+    const speed=e.pointerType==='touch'?1.5:1
+    view.look(dx*speed,dy*speed)
     x=e.clientX
     y=e.clientY
+  })
+  canvas.addEventListener('pointerup',e=>{
+    if(e.pointerId!==lookId)return
+    lookId=null
+    if(planting && !dragging && !paused())garden.select(e.clientX,e.clientY)
   })
   canvas.addEventListener('lostpointercapture',e=>{if(e.pointerId===lookId)lookId=null})
   function cancel(){
@@ -79,7 +91,14 @@ export function createTouchControls({canvas,view,player,shop,cleanup,garden,paus
   }
   window.addEventListener('blur',cancel)
   document.addEventListener('visibilitychange',cancel)
-  // A second finger can act while the joystick owns the primary pointer.
+  // Browsers omit click events for a second finger while the stick is held.
+  document.addEventListener('pointerdown',e=>{
+    if(moveId===null || e.pointerType!=='touch' || e.isPrimary || paused())return
+    const button=e.target.closest('#mode, #plotAction, #bar .slot')
+    if(!button)return
+    e.preventDefault()
+    button.click()
+  })
   function onPress(button,action){
     button.onpointerdown=e=>{
       if(e.button===0 && !paused())action()

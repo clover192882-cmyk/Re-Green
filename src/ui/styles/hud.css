@@ -131,7 +131,7 @@ kbd {
 
 @media(max-width:710px) {
   #mode {
-    bottom: var(--above-bar);
+    bottom: calc(var(--above-bar) + 24px);
   }
 }
 

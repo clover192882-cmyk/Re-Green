@@ -47,7 +47,9 @@ Pause with Esc or the upper-right button.
 Collect litter with C. Open the backpack with I and right-click waste to recycle it.
 Visit a stall and press B to buy supplies. Switch modes with Tab.
 Select a plot and use number keys 1–5 to select a hotbar item.
-P places soil and S plants a seed or uses one water bucket.
+WASD and sprint work in both modes. While planting, drag the scene to look
+around and click the ground to select a plot. P places soil and E plants
+a seed or uses one water bucket.
 
 Press V to switch between first and third person, or set View perspective
 in **Settings > Graphics**. All shortcuts are listed under **Settings > Controls**.
@@ -58,8 +60,8 @@ On touchscreens, drag the left stick to move, swipe the scenery to look around,
 and tap the runner to toggle sprint. A highlighted runner means sprint is on.
 Tap the up arrow to jump. The eye and portrait switch camera perspectives.
 The sprout and compass switch between planting and exploration.
-In planting mode, tap a plot and then the action
-beside it. In the backpack, tap an item and then its destination to move or swap.
+In planting mode, keep using the stick and swiping to look around.
+Tap a plot and then the action beside it. In the backpack, tap an item and then its destination to move or swap.
 Selecting litter also offers a Recycle button.
 
 Progress is stored locally in IndexedDB. R resets the game and autosaves the reset.

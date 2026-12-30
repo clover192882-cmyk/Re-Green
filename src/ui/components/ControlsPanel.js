@@ -21,7 +21,8 @@ export function controlsPanel(settings){
       ['Reset game and save','reset']
     ],
     'Planting':[
-      ['Planting or exploration','mode'],['Select ground','Left click'],['Place soil','soil'],
+      ['Planting or exploration','mode'],['Move while planting','WASD'],['Look around','Drag scene'],
+      ['Select ground','Left click'],['Place soil','soil'],
       ['Plant seed','plant'],['Shower','water']
     ],
     'Menus':[

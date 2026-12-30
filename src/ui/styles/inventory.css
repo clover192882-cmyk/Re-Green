@@ -113,6 +113,33 @@
   position: relative;
 }
 
+#hotbarName {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: var(--available);
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: #143931f5;
+  color: white;
+  box-shadow: 0 2px 8px #06251c44;
+  font-size: 13px;
+  line-height: 18px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+@media(min-width:711px) {
+  body:has(#hotbarName:not([hidden])) output.interaction {
+    bottom: calc(var(--above-bar) + 26px);
+  }
+}
+
+@media(max-width:740px) {
+  #hotbarName {font-size:12px;padding:3px 8px}
+}
+
 #inventory #more {
   font-size: 24px;
   padding: 0 0 10px;

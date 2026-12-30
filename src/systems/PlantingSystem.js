@@ -8,7 +8,7 @@ import { createPlantingPrompt } from '../ui/components/PlantingPrompt.js'
 
 const spacing=interaction.plotSize
 
-export function createGarden(scene,camera,canvas,inventory,backpack,keys,blocked,village,restoration){
+export function createGarden(scene,camera,inventory,backpack,blocked,village,restoration){
   const plots=new Map()
   const ray=new T.Raycaster()
   ray.layers.enable(1)
@@ -19,15 +19,14 @@ export function createGarden(scene,camera,canvas,inventory,backpack,keys,blocked
   let active=false, target=null
   function setMode(on){
     active=on
-    keys.clear()
     if(on && document.pointerLockElement)document.exitPointerLock()
     prompt.setMode(on)
     target=null
     marker.visible=false
   }
-  canvas.addEventListener('click',e=>{
+  function select(clientX,clientY){
     if(!active || backpack.open)return
-    ray.setFromCamera({x:2*e.clientX/innerWidth-1,y:1-2*e.clientY/innerHeight},camera)
+    ray.setFromCamera({x:2*clientX/innerWidth-1,y:1-2*clientY/innerHeight},camera)
     target=null
     marker.visible=false
     const point=village.pick(ray)
@@ -38,7 +37,7 @@ export function createGarden(scene,camera,canvas,inventory,backpack,keys,blocked
     target=x+','+z
     marker.position.set(x*spacing,y+.045,z*spacing)
     marker.visible=true
-  })
+  }
   function available(){
     if(!active || !target || backpack.open)return
     const plot=plots.get(target), type=inventory.held
@@ -61,6 +60,7 @@ export function createGarden(scene,camera,canvas,inventory,backpack,keys,blocked
     else if(type==='bucket')water(plots.get(key))
   }
   return {
+    select,
     get plots(){return plots},
     snapshot(){
       return Array.from(plots,([key,{soil,seed,elapsed}])=>({key,soil,seed,elapsed}))
@@ -102,7 +102,6 @@ export function createGarden(scene,camera,canvas,inventory,backpack,keys,blocked
       }
       if(!active)return false
       if(e.code==='Escape'){setMode(false);return true}
-      if(e.code===controls.back && e.repeat)return true
       const option=available()
       if(option && e.code===option[0]){
         if(!e.repeat)perform()

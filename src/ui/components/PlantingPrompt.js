@@ -42,7 +42,7 @@ export function createPlantingPrompt(toggle,perform){
     const x=(pos.x+1)*innerWidth/2,y=(1-pos.y)*innerHeight/2
     const edge=parseFloat(getComputedStyle(mode).left)
     const left=x+action.offsetWidth+50+edge<innerWidth?x+50:x-action.offsetWidth-50
-    const barTop=document.querySelector('#bar').getBoundingClientRect().top
+    const barTop=document.querySelector('#bar').getBoundingClientRect().top-24
     const bottom=left<mode.offsetWidth+edge+12?mode.getBoundingClientRect().top:barTop
     action.style.left=Math.max(edge,Math.min(left,innerWidth-action.offsetWidth-edge))+'px'
     action.style.top=Math.max(edge,Math.min(bottom-action.offsetHeight-12,y-24))+'px'

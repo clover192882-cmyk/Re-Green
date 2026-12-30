@@ -98,7 +98,7 @@
   box-shadow:0 0 0 3px #173a31a6;
 }
 #touchActions {
-  bottom:var(--above-bar);
+  bottom:calc(var(--above-bar) + 24px);
   left:50%;
   transform:translateX(-50%);
   display:flex;
@@ -111,7 +111,7 @@
 }
 #inventory #details button {padding:7px 12px}
 @media(max-width:740px) {
-  .mobile {--touch-base:var(--above-bar)}
+  .mobile {--touch-base:calc(var(--above-bar) + 24px)}
   .mobile #touchActions {left:calc(50% + 13px);flex-direction:column}
   #touchActions button {padding:6px 9px}
   .mobile #guide {height:42px;padding:3px 10px}

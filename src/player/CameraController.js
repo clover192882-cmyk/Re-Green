@@ -8,15 +8,23 @@ export function createCameraController(canvas,camera,player,village,garden){
   const distance=Math.hypot(cameraHeight,cameraDistance)
   const up=new T.Vector3(0,1,0), cameraTarget=new T.Vector3()
   const previous=new T.Vector3()
-  let yaw,pitch,phase=0,bob=0
+  let yaw,pitch,phase=0,bob=0,manualPitch=false
   function resetMotion(){
     previous.copy(player.position)
     phase=bob=0
+    manualPitch=false
+  }
+  function viewPitch(first){
+    if(!garden.active || manualPitch)return pitch
+    return Math.max(pitch,first ? .68 : Math.atan2(cameraHeight,cameraDistance))
   }
   function look(dx,dy){
     const first=graphics.perspective==='first'
     yaw-=dx*sensitivity
-    pitch=T.MathUtils.clamp(pitch+dy*sensitivity,first?-1.45:minPitch,maxPitch)
+    if(dy){
+      pitch=T.MathUtils.clamp(viewPitch(first)+dy*sensitivity,first?-1.45:minPitch,maxPitch)
+      manualPitch=garden.active
+    }
   }
   canvas.addEventListener('click',async e=>{
     if(garden.active || document.pointerLockElement===canvas || e.pointerType==='touch' || mobile.enabled)return
@@ -26,6 +34,7 @@ export function createCameraController(canvas,camera,player,village,garden){
     if(document.pointerLockElement===canvas)look(e.movementX,e.movementY)
   })
   function update(dt){
+    if(!garden.active)manualPitch=false
     const distanceMoved=Math.hypot(player.position.x-previous.x,player.position.z-previous.z)
     previous.copy(player.position)
     // Use actual ground travel so blocked movement never shakes the view.
@@ -37,7 +46,7 @@ export function createCameraController(canvas,camera,player,village,garden){
     if(graphics.perspective==='first'){
       camera.layers.disable(2)
       camera.position.set(player.position.x,y+1.62,player.position.z)
-      camera.rotation.set(-(garden.active?Math.max(pitch,.68):pitch),yaw,0,'YXZ')
+      camera.rotation.set(-viewPitch(true),yaw,0,'YXZ')
       camera.updateMatrixWorld()
       return
     }
@@ -45,7 +54,7 @@ export function createCameraController(canvas,camera,player,village,garden){
     pitch=Math.max(minPitch,pitch)
     cameraTarget.set(player.position.x,y+1,player.position.z)
     // Keep the sky in the walking view and the ground in reach when planting.
-    const angle=garden.active?Math.max(pitch,Math.atan2(cameraHeight,cameraDistance)):pitch
+    const angle=viewPitch(false)
     camera.position.set(0,distance*Math.sin(angle),distance*Math.cos(angle))
       .applyAxisAngle(up,yaw).add(cameraTarget)
     village.adjustCamera(cameraTarget,camera)

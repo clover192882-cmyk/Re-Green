@@ -38,7 +38,7 @@ export async function start(){
   const cleanup=createCleanup(trash.pickups,player,inventory,()=>restoration.collect())
   const restoration=createRestoration(hud,clutter,cleanup)
   const canvas=renderer.domElement
-  const garden=createGarden(scene,camera,canvas,inventory,backpack,keys,villagers.blocked,village,restoration)
+  const garden=createGarden(scene,camera,inventory,backpack,villagers.blocked,village,restoration)
   const view=createCameraController(canvas,camera,player,village,garden)
   const state=gameState({garden,inventory,cleanup,player,view,keys,restoration})
   state.reset()
